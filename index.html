@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="demo-source-type" content="advertising_feed" />
+  <meta name="demo-platform" content="instagram_like" />
+  <meta name="description" content="QalaJobs — демо-лента рекламных объявлений в стиле Instagram. Синтетические данные для AI Hackathon." />
+  <title>QalaJobs — Лента рекламы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Верхняя панель в стиле Instagram -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="logo" aria-label="QalaJobs">QalaJobs</a>
+
+      <form class="search" role="search" onsubmit="return false;">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path fill="currentColor" d="M10 4a6 6 0 1 0 3.74 10.7l4.78 4.78 1.41-1.41-4.78-4.78A6 6 0 0 0 10 4m0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8" />
+        </svg>
+        <input id="search-input" type="search" placeholder="Поиск" aria-label="Поиск" autocomplete="off" />
+      </form>
+
+      <div class="topbar-icons" aria-hidden="true">
+        <span class="ic">♡</span>
+        <span class="ic">✈</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="feed" aria-label="Лента рекламных объявлений">
+      <!-- Сторис -->
+      <div class="stories" aria-label="Истории">
+        <!-- рендерится в script.js -->
+      </div>
+
+      <!-- Категории (для удобного парсинга) -->
+      <nav class="filters" aria-label="Категории">
+        <button class="filter-chip is-active" data-filter="Все">Все</button>
+        <button class="filter-chip" data-filter="Работа">Работа</button>
+        <button class="filter-chip" data-filter="Подработка">Подработка</button>
+        <button class="filter-chip" data-filter="Доставка">Доставка</button>
+        <button class="filter-chip" data-filter="Промо">Промо</button>
+      </nav>
+
+      <div id="posts" class="posts" aria-live="polite">
+        <!-- посты рендерятся из data/ads.json -->
+      </div>
+
+      <p id="empty-state" class="empty-state" hidden>Ничего не найдено.</p>
+    </section>
+
+    <aside class="sidebar" aria-label="Рекомендации">
+      <div class="me-card">
+        <div class="avatar avatar--lg" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)">Q</div>
+        <div>
+          <div class="me-name">qalajobs.kz</div>
+          <div class="me-sub">Demo Ads Feed</div>
+        </div>
+      </div>
+
+      <div class="suggest-head">
+        <span>Рекомендации · Реклама</span>
+      </div>
+      <ul id="suggestions" class="suggest-list">
+        <!-- рендерится в script.js -->
+      </ul>
+
+      <p class="sidebar-foot">Demo source for AI Hackathon · Synthetic data only</p>
+    </aside>
+  </main>
+
+  <!-- Модальное окно поста -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" aria-label="Закрыть" data-close="true">&times;</button>
+      <div id="modal-content" class="modal-content"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Demo source for AI Hackathon. Synthetic data only.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

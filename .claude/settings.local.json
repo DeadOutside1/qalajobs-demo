@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const a=require\\('./data/ads.json'\\); console.log\\('ads:',a.length, '| suspicious:', a.filter\\(x=>x.isSuspiciousDemo\\).length, '| normal:', a.filter\\(x=>!x.isSuspiciousDemo\\).length\\)\")",
+      "Bash(python -c \"import json;a=json.load\\(open\\('data/ads.json',encoding='utf-8'\\)\\);print\\('ads',len\\(a\\),'suspicious',sum\\(x['isSuspiciousDemo'] for x in a\\)\\)\")",
+      "Bash(python -c \"import json;a=json.load\\(open\\('data/ads.json',encoding='utf-8'\\)\\);print\\('OK ads:',len\\(a\\),'| suspicious:',sum\\(x['isSuspiciousDemo'] for x in a\\),'| с username:',sum\\('username' in x for x in a\\)\\)\")"
+    ]
+  }
+}
